@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#12100e">
+<title>像素小猫 · 它有自己的想法</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#12100e;overflow:hidden;overscroll-behavior:none;touch-action:none;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  #cv{position:fixed;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges}
+  #top{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;z-index:5;pointer-events:none}
+  .chip{background:rgba(22,17,12,.78);border:2px solid #caa06a;border-radius:9px;color:#ffe9c9;font-size:12px;font-weight:600;line-height:1.5;padding:5px 8px;pointer-events:auto}
+  .chip b{color:#ffd166}
+  .bar{display:inline-block;width:38px;height:6px;background:#3a2c1c;border-radius:3px;overflow:hidden;vertical-align:middle;margin:0 2px}
+  .bar i{display:block;height:100%;border-radius:3px;transition:width .3s}
+  #bh{background:#f26d5b}#be{background:#6fcf6f}#bm{background:#f28ab0}
+  #mute{background:none;border:none;font-size:14px;padding:0 0 0 4px;cursor:pointer}
+  #thought{position:fixed;top:calc(env(safe-area-inset-top,0px) + 52px);left:8px;max-width:72vw;background:rgba(22,17,12,.6);
+    border:1px dashed #caa06a;border-radius:9px;color:#e8d7b8;font-size:11px;padding:4px 8px;z-index:4;opacity:0;transition:opacity .5s;pointer-events:none}
+  #btns{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);left:0;right:0;display:flex;gap:10px;justify-content:center;z-index:5}
+  .b{font-size:14px;font-weight:700;color:#3a2415;background:#f2b04a;border:2px solid #3a2415;border-radius:11px;padding:11px 15px;
+    box-shadow:0 3px 0 #3a2415;touch-action:manipulation;cursor:pointer}
+  .b:active{transform:translateY(2px);box-shadow:0 1px 0 #3a2415}
+  #bubble{position:fixed;z-index:6;transform:translate(-50%,-110%);background:#fffaf0;border:2px solid #3a2b20;border-radius:10px;
+    padding:4px 9px;font-size:13px;font-weight:700;color:#3a2b20;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+  #bubble.th{border-style:dashed;background:rgba(255,250,240,.94);font-weight:500;font-size:12px}
+  #bubble::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:5px solid transparent;border-top-color:#3a2b20}
+  #shop{position:fixed;inset:0;background:rgba(8,6,4,.6);display:flex;align-items:center;justify-content:center;z-index:10}
+  #panel{width:min(340px,88vw);background:#fff6e6;border:3px solid #3a2b20;border-radius:14px;padding:14px 16px;color:#3a2b20;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+  #panel h3{margin:0 0 2px;font-size:16px}#panel .sub{font-size:11px;color:#8a6a45;margin-bottom:6px}
+  .row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px dashed #d9bd90;font-size:13px}
+  .row .ic{font-size:22px}.row .nm{font-weight:700}.row .ds{font-size:11px;color:#8a6a45}
+  .buy{margin-left:auto;background:#f2b04a;border:2px solid #3a2b20;border-radius:8px;padding:5px 9px;font-weight:800;font-size:12px;color:#3a2415;box-shadow:0 2px 0 #3a2415;cursor:pointer;white-space:nowrap}
+  .buy:disabled{opacity:.45;box-shadow:none}
+  #close{width:100%;margin-top:10px;background:#3a2b20;color:#ffe9c9;border:none;border-radius:9px;padding:10px;font-weight:700;font-size:14px;cursor:pointer}
+  #toast{position:fixed;top:20%;left:50%;transform:translateX(-50%);background:rgba(22,17,12,.88);color:#ffe9c9;padding:9px 15px;border-radius:10px;
+    border:2px solid #caa06a;font-size:13px;font-weight:600;opacity:0;transition:opacity .25s;z-index:9;pointer-events:none;white-space:nowrap}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="top">
+  <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+    <div class="chip">🐱 <b id="cname">…</b> <span id="cface">😺</span></div>
+    <div class="chip">🍖<span class="bar"><i id="bh"></i></span>⚡<span class="bar"><i id="be"></i></span>💗<span class="bar"><i id="bm"></i></span></div>
+  </div>
+  <div class="chip">🪙 <b id="coins">0</b><button id="mute" title="声音">🔊</button></div>
+</div>
+<div id="thought"></div>
+<div id="bubble"></div>
+<div id="toast"></div>
+
+<div id="btns">
+  <button class="b" id="bFeed">🐟 喂食 <span id="fishN">0</span></button>
+  <button class="b" id="bPlay">🎾 玩耍</button>
+  <button class="b" id="bShop">🛒 商店</button>
+</div>
+
+<div id="shop" class="hidden">
+  <div id="panel">
+    <h3>🛒 小猫杂货铺</h3>
+    <div class="sub">金币：撸猫和陪伴时光都会慢慢攒起来 · 现有 🪙<span id="coins2">0</span></div>
+    <div class="row"><span class="ic">🐟</span><div><div class="nm">小鱼干</div><div class="ds">放进碗里，猫会自己来吃</div></div><button class="buy" data-buy="fish">🪙5</button></div>
+    <div class="row"><span class="ic">🥛</span><div><div class="nm">温牛奶</div><div class="ds">立刻喝：精力+35 心情+6</div></div><button class="buy" data-buy="milk">🪙12</button></div>
+    <div class="row"><span class="ic">🌿</span><div><div class="nm">猫薄荷</div><div class="ds">当场疯狂 18 秒（会叫醒它）</div></div><button class="buy" data-buy="nip">🪙15</button></div>
+    <div class="row"><span class="ic">🎾</span><div><div class="nm">毛线球</div><div class="ds">永久解锁「玩耍」按钮</div></div><button class="buy" data-buy="ball">🪙25</button></div>
+    <button id="close">关店</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ---------- 工具 ---------- */
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>v<a?a:(v>b?b:v);
+const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+const irnd=(a,b)=>Math.floor(rnd(a,b+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- 画布（低分辨率像素缓冲） ---------- */
+const cv=$("cv"),X=cv.getContext("2d");
+let SC=4,W=160,H=200,GROUND=150;
+function resize(){
+  const w=innerWidth,h=innerHeight;
+  SC=Math.max(3,Math.floor(Math.min(h/150,w/110)));
+  W=Math.ceil(w/SC);H=Math.ceil(h/SC);
+  cv.width=W;cv.height=H;cv.style.width=W*SC+"px";cv.style.height=H*SC+"px";
+  GROUND=Math.round(H*0.74);
+  bowl.x=clamp(Math.round(W*0.22),14,W-14);
+  if(ball.x!==null)ball.x=clamp(ball.x,8,W-8);
+  cat.x=clamp(cat.x,10,W-10);
+}
+function R(x,y,w,h,c){X.fillStyle=c;X.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
+function E(cx,cy,rx,ry,c){cx=Math.round(cx);cy=Math.round(cy);rx=Math.max(1,Math.round(rx));ry=Math.max(1,Math.round(ry));
+  for(let dy=-ry;dy<=ry;dy++){const t=1-(dy*dy)/((ry+0.35)*(ry+0.35));if(t<=0)continue;
+    const hw=Math.round(rx*Math.sqrt(t));R(cx-hw,cy+dy,hw*2+1,1,c);}}
+function E2(cx,cy,rx,ry,c,o){E(cx,cy,rx+1,ry+1,o);E(cx,cy,rx,ry,c);}
+
+/* ---------- 调色板 ---------- */
+const C={O:"#3a2718",B:"#f09d49",D:"#cf7f2f",L:"#ffe0b0",P:"#f2889e",I:"#8fbf6f",E:"#241708",G:"#f4c542",R:"#d0453f"};
+
+/* ---------- 存档 ---------- */
+const KEY="pixelcat_v1";
+const NAMES=["年糕","汤圆","咪酱","豆包","芝麻","橘座","布丁","煤球"];
+let S={name:pick(NAMES),coins:20,fish:1,ball:false,mute:false,pets:0,
+  hunger:35,energy:80,mood:60,last:Date.now(),slept:false};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){S.last=Date.now();S.slept=(cat.state==="sleep");
+  S.hunger=cat.need.hunger;S.energy=cat.need.energy;S.mood=cat.need.mood;
+  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- 世界物件 ---------- */
+const bowl={x:40,fish:0};
+const ball={x:null,vx:0,on:false};
+
+/* ---------- 猫 ---------- */
+const cat={
+  x:80,dir:1,z:0,vz:0,animT:0,state:"idle",t:0,target:null,purpose:null,
+  blink:2,need:{hunger:S.hunger,energy:S.energy,mood:S.mood},
+  catnipT:0,kicks:0,kickCd:0,meowT:rnd(20,50),ignoreT:0
+};
+let particles=[],pointer={x:-999,y:-999,t:0},userLastAct=Date.now(),LX=0,LY=0,lookFwd=true;
+
+/* ---------- 音效 ---------- */
+let AC=null;
+function initAC(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}}
+function tone(f0,f1,dur,type,vol){
+  if(!AC||S.mute)return;const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;
+  o.type=type;o.frequency.setValueAtTime(f0,n);o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),n+dur);
+  g.gain.setValueAtTime(vol,n);g.gain.exponentialRampToValueAtTime(0.001,n+dur);
+  o.connect(g).connect(AC.destination);o.start(n);o.stop(n+dur);}
+const sndCoin=()=>tone(880,1320,0.12,"square",0.06);
+const sndPet=()=>tone(520,700,0.08,"triangle",0.08);
+const sndEat=()=>tone(300,180,0.06,"square",0.05);
+function meowSnd(){if(!AC||S.mute)return;tone(480,860,0.16,"sawtooth",0.05);setTimeout(()=>tone(820,420,0.22,"sawtooth",0.05),140);}
+
+/* ---------- 气泡 / 提示 / 内心戏 ---------- */
+const bubble=$("bubble");let bubbleUntil=0;
+function say(txt,dur=2.2,th=false){bubble.textContent=txt;bubble.className=th?"th":"";bubble.style.opacity=1;bubbleUntil=performance.now()/1000+dur;}
+const toastEl=$("toast");let toastTimer=null;
+function toast(txt){toastEl.textContent=txt;toastEl.style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.style.opacity=0,1800);}
+const thoughtEl=$("thought");let thoughtTimer=null;
+function think(txt){thoughtEl.textContent="💭 "+txt;thoughtEl.style.opacity=1;clearTimeout(thoughtTimer);thoughtTimer=setTimeout(()=>thoughtEl.style.opacity=0,6000);}
+
+const MUSINGS={
+  hungry:["在盘算：小鱼干应该藏在第三个抽屉…","肚子刚刚发出了低音 sofa…","假装镇定，其实满脑子都是鱼"],
+  night:["月亮今天也很圆，像一颗大猫粮","夜里安静得能听见自己的胡须","决定守着这个房间，大家都在睡"],
+  happy:["刚才窗帘动了一下，已经记下了","今天也是完美的猫","尾巴有自己的想法，我负责陪着它"],
+  lazy:["再躺一会儿，天塌下来再说","舔毛是猫的冥想时间","思考猫生：先睡，还是先睡？"],
+  you:["你今天点了我 "+irnd(3,17)+" 次，都记着呢","屏幕外面，应该有更大的太阳吧","其实我一直知道你在看我"]
+};
+function musing(){
+  const h=new Date().getHours(),n=cat.need;
+  if(n.hunger>70)think(pick(MUSINGS.hungry));
+  else if(h>=22||h<6)think(pick(MUSINGS.night));
+  else if(n.mood>70)think(Math.random()<0.4?pick(MUSINGS.you):pick(MUSINGS.happy));
+  else think(pick(MUSINGS.lazy));
+}
+
+/* ---------- 粒子 ---------- */
+function part(o){particles.push(Object.assign({x:0,y:0,vx:0,vy:0,life:1,type:"spark",t:0},o));}
+const heartAt=(x,y)=>part({x,y,vx:rnd(-3,3),vy:-9,life:1.4,type:"heart"});
+const zAt=(x,y)=>part({x,y,vx:2,vy:-4,life:2.2,type:"z"});
+const noteAt=(x,y)=>part({x,y,vx:rnd(-2,2),vy:-7,life:1.2,type:"note"});
+const sparkAt=(x,y)=>part({x,y,vx:rnd(-6,6),vy:rnd(-10,-3),life:rnd(.4,.8),type:"spark"});
+const coinAt=(x,y)=>part({x,y,vx:0,vy:-10,life:1.3,type:"coin"});
+const crumbAt=(x,y)=>part({x,y,vx:rnd(-4,4),vy:rnd(2,8),life:0.7,type:"crumb"});
+function updParts(dt){for(const p of particles){p.life-=dt;p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    if(p.type==="heart"||p.type==="z"||p.type==="note")p.x+=Math.sin(p.t*6)*6*dt;
+    if(p.type==="crumb")p.vy+=30*dt;}
+  particles=particles.filter(p=>p.life>0);}
+function drawParts(){for(const p of particles){const x=Math.round(p.x),y=Math.round(p.y),a=clamp(p.life,0,1);X.globalAlpha=a;
+  if(p.type==="heart"){R(x-2,y,1,1,C.P);R(x+1,y,1,1,C.P);R(x-2,y+1,4,1,C.P);R(x-1,y+2,2,1,C.P);R(x-1,y+3,1,1,C.P);}
+  else if(p.type==="z"){R(x-1,y-1,3,1,"#cfe3ff");R(x,y,1,1,"#cfe3ff");R(x-1,y+1,3,1,"#cfe3ff");}
+  else if(p.type==="note"){R(x,y-2,1,3,"#8ab4f8");R(x+1,y-3,2,1,"#8ab4f8");R(x-1,y,2,1,"#8ab4f8");}
+  else if(p.type==="coin"){R(x-1,y-1,3,3,C.G);R(x-1,y-1,1,1,"#fff2b0");}
+  else if(p.type==="crumb"){R(x,y,1,1,"#9fd8e8");}
+  else {R(x,y,1,1,Math.floor(p.t*20)%2?"#fff":"#ffd166");}
+  X.globalAlpha=1;}}
+
+/* ---------- 场景绘制 ---------- */
+function drawWorld(now){
+  const h=new Date().getHours();
+  // 墙
+  R(0,0,W,GROUND,"#e7d3ae");R(0,GROUND-14,W,14,"#d9c39a");
+  // 地板
+  R(0,GROUND,W,H-GROUND,"#b98a5a");
+  for(let y=GROUND+4;y<H;y+=6)R(0,y,W,1,"#a2744a");
+  for(let y=GROUND,i=0;y<H;y+=6,i++)for(let x=(i%2)*9;x<W;x+=18)R(x,y,1,6,"#a2744a");
+  R(0,GROUND,W,1,"#8a5a33");
+  // 地毯
+  E(Math.round(W/2),GROUND+3,Math.min(30,Math.round(W*0.24)),4,"#c96f5e");
+  E(Math.round(W/2),GROUND+3,Math.min(22,Math.round(W*0.17)),2,"#b9524a");
+  // 窗
+  const wx=Math.round(W*0.62),wy=Math.round(H*0.12),ww=30,wh=22;
+  R(wx-2,wy-2,ww+4,wh+4,"#7a4f2a");
+  const day=clamp((h-5)/3,0,1)*clamp((21-h)/3,0,1);
+  const sky=mix("#1b2a4a","#8ecae6",day);
+  R(wx,wy,ww,wh,sky);
+  if(day>0.25){ // 白天：太阳+云
+    E(wx+6,wy+6,2,2,"#ffd166");
+    const cx=wx+((now*1.2)%(ww+16))-8;E(cx,wy+13,4,2,"#ffffff");E(cx+3,wy+12,3,2,"#ffffff");
+  }else{ // 夜晚：月+星
+    E(wx+7,wy+7,2,2,"#e8e8f0");E(wx+8,wy+6,1,1,sky);
+    for(let i=0;i<7;i++){const sx=wx+3+((i*53)%(ww-6)),sy=wy+2+((i*37)%(wh-4));
+      if(Math.sin(now*2+i*2.1)>0)R(sx,sy,1,1,"#fff");}
+  }
+  R(wx+Math.round(ww/2)-1,wy,2,wh,"#7a4f2a");R(wx,wy+Math.round(wh/2)-1,ww,2,"#7a4f2a");
+  // 墙上挂画：小鱼
+  const px=Math.round(W*0.24),py=Math.round(H*0.14);
+  R(px-1,py-1,14,10,"#8a5a33");R(px,py,12,8,"#f2e2c4");
+  R(px+3,py+3,4,2,"#6fa8c9");R(px+7,py+3,2,1,"#6fa8c9");R(px+2,py+4,1,1,"#3a6a89");
+}
+function mix(a,b,t){t=clamp(t,0,1);
+  const pa=[1,3,5].map(i=>parseInt(a.substr(i,2),16)),pb=[1,3,5].map(i=>parseInt(b.substr(i,2),16));
+  return "#"+pa.map((v,i)=>Math.round(v+(pb[i]-v)*t).toString(16).padStart(2,"0")).join("");}
+function drawBowl(){const bx=bowl.x,gy=GROUND;
+  E(bx,gy+1,6,1,"rgba(0,0,0,.2)");
+  R(bx-6,gy-4,12,2,"#5b8ab0");R(bx-5,gy-2,10,2,"#7fb3d5");R(bx-4,gy-4,4,1,"#a8cde8");
+  if(bowl.fish>0){for(let i=0;i<Math.min(bowl.fish,3);i++){const fx=bx-3+i*3;
+    R(fx,gy-6,3,2,"#9fd8e8");R(fx+3,gy-6,1,1,"#9fd8e8");R(fx,gy-6,1,1,"#3a6a89");}}}
+function drawBall(){if(!ball.on)return;const bx=Math.round(ball.x),gy=GROUND;
+  E(bx,gy+1,4,1,"rgba(0,0,0,.2)");
+  E2(bx,gy-3,3,3,"#e05c5c","#5e1f1f");
+  const o=Math.round(bx)%2;
+  R(bx-2,gy-4+o,5,1,"#a83a3a");R(bx-2,gy-2-o,5,1,"#a83a3a");R(bx,gy-5,1,5,"#a83a3a");}
+
+/* ---------- 猫的绘制 ---------- */
+function legSide(x,ph,far){
+  const dx=Math.round(Math.sin(ph)*2),lift=Math.max(0,Math.round(Math.cos(ph)*2));
+  const col=far?C.D:C.B;
+  R(x+dx,-6,2,6-lift,col);R(x+dx,-1,2,1,far?C.D:C.L);}
+function tailSide(ph,slow){
+  const sw=slow?0.4:1;
+  for(let i=0;i<5;i++){const x=-8-i*1.1+Math.sin(ph*.5+i*.8)*.6*sw,y=-12-i*1.3+i*i*.05;
+    R(x-1,y-1,3,3,C.O);}
+  for(let i=0;i<5;i++){const x=-8-i*1.1+Math.sin(ph*.5+i*.8)*.6*sw,y=-12-i*1.3+i*i*.05;
+    R(x-1,y-1,2,2,i===4?C.D:C.B);}}
+function earSide(cx,hy){
+  R(cx,hy-7,1,1,C.O);R(cx-1,hy-6,3,1,C.O);R(cx-2,hy-5,5,1,C.O);
+  R(cx,hy-6,1,1,C.P);R(cx-1,hy-5,3,1,C.B);}
+function headSide(hx,hy,opt){
+  opt=opt||{};
+  earSide(hx-3,hy);earSide(hx+2,hy);
+  E2(hx,hy,4,4,C.B,C.O);
+  R(hx-2,hy-4,2,1,C.D);R(hx+1,hy-4,2,1,C.D);
+  R(hx+2,hy-1,3,2,C.L);
+  R(hx+4,hy-1,1,1,C.P);
+  if(opt.closed){R(hx+1,hy-1,2,1,C.O);}
+  else{R(hx+1,hy-2,2,2,C.I);
+    R(hx+2+(lookFwd?0:-1)+(opt.eyeDX||0),hy-2+(opt.eyeDY||0),1,2,C.E);
+    R(hx+1,hy-2,1,1,"#fff");}
+  X.globalAlpha=.6;R(hx+3,hy+1,3,1,"#fff");R(hx+2,hy+2,3,1,"#fff");X.globalAlpha=1;}
+function poseWalk(run,crouch,stand){
+  const ph=stand?cat.animT*3:cat.animT*(run?15:9);
+  if(stand){legSide(-6,0,true);legSide(4,0,true);}
+  else{legSide(-6,ph+Math.PI,true);legSide(4,ph+Math.PI*1.5,true);}
+  tailSide(ph,false);
+  E2(0,crouch?-7:-10,9,crouch?4:5,C.B,C.O);
+  E(2,crouch?-5:-8,4,2,C.L);
+  R(-6,-16,2,1,C.D);R(-2,-16,2,1,C.D);R(2,-15,2,1,C.D);
+  if(stand){legSide(-4,0,false);legSide(6,0,false);}
+  else{legSide(-4,ph,false);legSide(6,ph+Math.PI*.5,false);}
+  headSide(10,crouch?-12:-16,{});
+}
+function poseSit(dy,pawUp,lick){
+  for(let i=0;i<6;i++){const x=-8+i*1.7,y=-2-Math.round(Math.sin(i/5*Math.PI)*1.5);R(x-1,y-1,3,3,C.O);}
+  for(let i=0;i<6;i++){const x=-8+i*1.7,y=-2-Math.round(Math.sin(i/5*Math.PI)*1.5);R(x-1,y-1,2,2,i===5?C.D:C.B);}
+  E2(-4,-7,5,6,C.B,C.O);E(-4,-5,4,3,C.D);
+  R(-7,-11,2,1,C.D);R(-4,-12,2,1,C.D);
+  E2(0,-10,7,4,C.B,C.O);E(4,-10,2,3,C.L);
+  R(7,-8,2,8,C.D);R(7,-1,2,1,C.D);
+  if(pawUp){R(5,-9,4,6,C.O);R(6,-8,2,5,C.B);R(6,-4,2,1,C.L);}
+  else{R(4,-9,4,9,C.O);R(5,-8,2,8,C.B);R(5,-1,2,1,C.L);}
+  R(3,-12,5,1,C.R);R(5,-11,1,1,C.G);
+  headSide(7,-16+(dy||0),lick!==undefined?{closed:false,eyeDY:1}:({closed:cat.state==="sniff"?false:undefined}));
+  if(lick!==undefined&&lick)R(11,-10,1,1,C.P);
+}
+function poseFront(t,pawLift){
+  for(const s of [-1,1]){const cx=s*3;
+    R(cx,-23,1,1,C.O);R(cx-1,-22,3,1,C.O);R(cx-2,-21,5,1,C.O);R(cx,-22,1,1,C.P);}
+  E2(0,-16,5,4,C.B,C.O);
+  R(-2,-20,1,1,C.D);R(1,-20,1,1,C.D);
+  const bl=cat.blink<0;
+  for(const s of [-1,1]){const ex=s===-1?-2:1;
+    if(bl)R(ex,-16,2,1,C.O);
+    else{R(ex,-17,2,2,C.I);
+      R(ex+(LX>0?1:0),-17+LY,1,2,C.E);
+      R(ex,-17,1,1,"#fff");}}
+  R(-1,-13,2,1,C.P);R(-2,-12,1,1,C.O);R(1,-12,1,1,C.O);
+  X.globalAlpha=.6;R(-6,-13,3,1,"#fff");R(-6,-12,3,1,"#fff");R(4,-13,3,1,"#fff");R(4,-12,3,1,"#fff");X.globalAlpha=1;
+  E2(-5,-6,4,5,C.B,C.O);E2(5,-6,4,5,C.B,C.O);
+  E2(0,-9,6,5,C.B,C.O);E(0,-8,4,3,C.L);
+  R(-4,-11,8,1,C.R);R(-1,-10,2,1,C.G);
+  if(pawLift){R(-1,-9,5,5,C.O);R(0,-8,3,3,C.L);}
+  else{R(-5,-3,3,2,C.L);R(2,-3,3,2,C.L);R(-5,-2,3,1,"#e8cba0");R(2,-2,3,1,"#e8cba0");}
+}
+function poseSleep(t){
+  const br=Math.round(Math.sin(t*1.6));
+  E2(0,-5,8,4+br,C.B,C.O);E(0,-3,7,2,C.D);
+  for(const cx of [5,9]){R(cx,-11,1,1,C.O);R(cx-1,-10,3,1,C.O);}
+  E2(7,-7,4,4,C.B,C.O);
+  R(5,-7,1,1,C.O);R(6,-6,1,1,C.O);
+  R(10,-6,1,1,C.P);R(8,-5,1,1,"rgba(242,136,158,.5)");
+  for(let x=-5;x<=5;x+=1){const y=-1-Math.round(Math.sin((x+5)/10*Math.PI));R(x,y,1,2,x>3?C.L:C.D);}
+}
+function poseEat(t){
+  legSide(-7,0,true);legSide(3,0,true);legSide(-4,0,false);legSide(6,0,false);
+  tailSide(cat.animT*2,true);
+  E2(0,-9,9,4,C.B,C.O);E(3,-7,4,2,C.L);
+  const bob=Math.round(Math.abs(Math.sin(t*7)));
+  headSide(9,-9-bob,{closed:true});
+}
+function poseStretch(t){
+  E2(-5,-8,5,5,C.B,C.O);
+  R(-8,-4,2,4,C.D);R(-6,-4,2,4,C.B);R(-8,-1,2,1,C.D);R(-6,-1,2,1,C.L);
+  for(let i=0;i<4;i++){const x=-9+Math.round(Math.sin(t*2.5+i*.6)),y=-10-i*2;R(x-1,y-1,3,3,C.O);}
+  for(let i=0;i<4;i++){const x=-9+Math.round(Math.sin(t*2.5+i*.6)),y=-10-i*2;R(x-1,y-1,2,2,C.B);}
+  E2(3,-6,5,3,C.B,C.O);
+  R(5,-2,6,2,C.B);R(10,-2,2,1,C.L);
+  headSide(9,-8,{eyeDY:-1});
+}
+function drawCat(now){
+  const gx=Math.round(cat.x),gy=Math.round(GROUND-cat.z);
+  X.globalAlpha=.22*clamp(1-cat.z/14,.3,1);
+  E(gx,GROUND+1,9-Math.round(cat.z*.2),2,"#000");X.globalAlpha=1;
+  // 视线
+  const dxp=pointer.x-cat.x,dyp=pointer.y-(GROUND-20);
+  LX=clamp(Math.round(dxp/9),-1,1);LY=clamp(Math.round(dyp/12),-1,1);
+  lookFwd=(dxp*cat.dir)>=0;
+  X.save();X.translate(gx,gy);
+  const st=cat.state;
+  const front=(st==="watch"||st==="beg"||st==="paw");
+  if(!front)X.scale(cat.dir,1);
+  if(st==="walk"||st==="chase"||st==="frenzy"||st==="refuse"||st==="idle")
+    poseWalk(st==="chase"||st==="frenzy",false,st==="idle"||st==="refuse");
+  else if(st==="sit"||st==="groom"||st==="sniff"){
+    const lick=st==="groom"?Math.sin(cat.t*6)>0:true;
+    poseSit(st==="groom"?4:(st==="sniff"?6:0),st==="groom"&&lick,st==="groom"?lick:undefined);
+  }
+  else if(st==="sleep")poseSleep(cat.t);
+  else if(st==="eat")poseEat(cat.t);
+  else if(st==="stretch")poseStretch(cat.t);
+  else if(st==="pounce")poseWalk(true,true);
+  else poseFront(cat.t,st==="paw"||st==="beg"&&(cat.t%1.6<0.5));
+  X.restore();
+}
+
+/* ---------- AI ---------- */
+function start(st,dur,target,purpose){cat.state=st;cat.t=0;cat.dur=dur||0;cat.target=target??null;cat.purpose=purpose||null;}
+function decide(){
+  const n=cat.need,h=new Date().getHours(),night=h>=22||h<6,r=Math.random();
+  if(cat.catnipT>0){start("frenzy",18);say("喵嗷！！");return;}
+  if(n.energy<16){start("sleep");say("困困…",1.5,true);return;}
+  if(night&&n.energy<55&&r<.6){start("sleep");return;}
+  if(n.hunger>70&&bowl.fish>0){goBowl();return;}
+  if(n.hunger>88){start("beg",15);say("🐟？",2);meowSnd();return;}
+  if(n.mood<32&&S.ball&&n.energy>30){playBall(true);return;}
+  const roll=Math.random();
+  if(roll<.34){const tx=clamp(cat.x+rnd(-1,1)*W*0.5,12,W-12);start("walk",0,tx,Math.random()<.3?"sniff":null);}
+  else if(roll<.52)start("sit",rnd(4,8));
+  else if(roll<.66)start("groom",rnd(3,6));
+  else if(roll<.78)start("watch",rnd(3,7));
+  else if(roll<.84)start("stretch",2.5);
+  else if(roll<.90&&(Date.now()-userLastAct>45000)){const edge=cat.x<W/2?12:W-12;start("walk",0,edge,"paw");}
+  else start("idle",rnd(1,3));
+}
+function goBowl(){const left=cat.x<=bowl.x;
+  start("walk",0,left?bowl.x-10:bowl.x+10,"eat");}
+function playBall(auto){
+  if(!S.ball){toast("还没有毛线球，去商店买一个吧");return;}
+  if(cat.state==="sleep"){if(!auto){toast("睡着呢，别吵它~");}return;}
+  if(cat.need.energy<14){toast("它太困了，摆了摆尾巴");return;}
+  ball.on=true;ball.x=cat.x+cat.dir*-rnd(20,40);ball.x=clamp(ball.x,8,W-8);ball.vx=0;
+  cat.kicks=0;start("chase",18);
+  if(!auto){say("！🎾！",1.4);noteAt(cat.x,GROUND-26);}
+}
+function feed(){
+  initAC();
+  if(bowl.fish>=2){toast("碗里还有鱼呢");return;}
+  if(S.fish<1){toast("没有小鱼干啦，去商店买~");openShop();return;}
+  if(cat.state==="sleep"){bowl.fish++;S.fish--;toast("它睡着啦，鱼先放碗里");updHud();return;}
+  if(cat.need.hunger<25){
+    cat.dir*=-1;start("refuse",1.6);say("哼，不饿",1.8);return;}
+  S.fish--;bowl.fish++;updHud();
+  if(cat.state==="beg"||cat.state==="frenzy"||cat.state==="chase")goBowl();
+  else if(cat.state!=="walk"||cat.purpose!=="eat")goBowl();
+  say("！鱼！",1.4);
+}
+function pet(){
+  initAC();
+  if(Math.random()<0.10&&cat.state!=="sleep"){say("……（装没听见）",1.8);return;}
+  if(cat.state==="sleep"){
+    say("嗯…喵？",1.6);cat.need.mood=clamp(cat.need.mood-3,0,100);
+    start("stretch",2.5);return;}
+  cat.need.mood=clamp(cat.need.mood+4,0,100);S.pets++;
+  heartAt(cat.x+rnd(-4,4),GROUND-24-cat.z);
+  if(S.pets%4===0){S.coins++;coinAt(cat.x,GROUND-30);sndCoin();toast("🪙 +1 它很享受");}
+  else sndPet();
+  if(Math.random()<.35){say(pick(["呼噜呼噜♪","再挠挠","喵~","就要这里"]),1.6);noteAt(cat.x,GROUND-28);}
+  if(cat.state==="frenzy")return;
+  if(["walk","chase"].includes(cat.state)===false&&Math.random()<.5)start("sit",rnd(2,4));
+  updHud();
+}
+function tapGround(x,y){
+  if(["sleep","eat","chase","frenzy","beg"].includes(cat.state))return;
+  start("walk",0,clamp(x,10,W-10),"tap");cat.curious=true;
+}
+
+/* ---------- 更新 ---------- */
+let coinT=0,musingT=12,saveT=0;
+function update(dt,now){
+  const n=cat.need;
+  n.hunger=clamp(n.hunger+dt*0.042*(cat.catnipT>0?2:1),0,100);
+  if(cat.state==="sleep")n.energy=clamp(n.energy+dt*0.21,0,100);
+  else n.energy=clamp(n.energy-dt*0.033,0,100);
+  const base=(n.hunger>80||n.energy<15)?30:48;
+  n.mood+=clamp(base-n.mood,-1,1)*dt*0.5;n.mood=clamp(n.mood,0,100);
+  if(cat.catnipT>0)cat.catnipT-=dt;
+  cat.t+=dt;cat.blink-=dt;if(cat.blink<-0.13)cat.blink=rnd(2,6);
+  if(cat.vz!==0||cat.z>0){cat.z+=cat.vz*dt;cat.vz-=60*dt;if(cat.z<=0){cat.z=0;cat.vz=0;}}
+  cat.animT+=dt*(cat.state==="chase"||cat.state==="frenzy"?1.8:1);
+
+  // 毛线球物理
+  if(ball.on){ball.x+=ball.vx*dt;ball.vx*=Math.exp(-1.1*dt);
+    if(ball.x<8){ball.x=8;ball.vx=-ball.vx*.7;}if(ball.x>W-8){ball.x=W-8;ball.vx=-ball.vx*.7;}
+    if(Math.abs(ball.vx)>8&&Math.random()<dt*6)sparkAt(ball.x,GROUND-6);}
+
+  // 状态机
+  switch(cat.state){
+    case "walk":{
+      const dx=cat.target-cat.x;cat.dir=dx>0?1:-1;
+      const sp=cat.purpose==="tap"?16:(cat.catnipT>0?34:12);
+      cat.x+=cat.dir*Math.min(Math.abs(dx),sp*dt);
+      if(Math.abs(dx)<1.5){
+        if(cat.purpose==="eat"){cat.dir=bowl.x>cat.x?1:-1;cat.x=bowl.x-cat.dir*10;start("eat",4);}
+        else if(cat.purpose==="paw"){start("paw",6);say("✨？",2,true);}
+        else if(cat.purpose==="tap"){start("sniff",1.4);if(Math.random()<.4)say(pick(["闻闻…","有人碰过","·?·"]),1.4,true);}
+        else if(cat.purpose==="sniff"){start("sniff",1.4);}
+        else if(cat.purpose==="sleep"){start("sleep");}
+        else if(cat.purpose==="interest"){start("watch",4);say(cat.interestBubble||"？！",2,true);}
+        else decide();
+      }
+      break;}
+    case "sleep":{
+      if(Math.random()<dt*0.8)zAt(cat.x+8,GROUND-22);
+      if(cat.need.energy>96||((!(new Date().getHours()>=22||new Date().getHours()<6))&&cat.need.energy>75)){start("stretch",2.5);}
+      break;}
+    case "eat":{
+      if(Math.random()<dt*4)crumbAt(bowl.x+rnd(-2,2),GROUND-7);
+      if(Math.random()<dt*2)sndEat();
+      if(cat.t>cat.dur){bowl.fish--;n.hunger=clamp(n.hunger-55,0,100);n.mood=clamp(n.mood+8,0,100);
+        say("咔嚓咔嚓😋",1.4);start("groom",2);}
+      break;}
+    case "chase":{
+      if(ball.on){const dx=ball.x-cat.x;cat.dir=dx>0?1:-1;
+        cat.x+=cat.dir*22*dt;cat.kickCd-=dt;
+        if(Math.abs(dx)<7&&cat.kickCd<=0){cat.kickCd=.7;cat.kicks++;
+          ball.vx=cat.dir*rnd(26,50);cat.vz=4;cat.z=0.1;
+          n.mood=clamp(n.mood+3,0,100);n.energy=clamp(n.energy-1.5,0,100);
+          sparkAt(ball.x,GROUND-8);if(Math.random()<.3)meowSnd();}
+        if(cat.kicks>=5||cat.t>cat.dur||n.energy<10){start("sit",rnd(3,5));say("呼…开心",1.6,true);n.mood=clamp(n.mood+6,0,100);}}
+      else decide();
+      break;}
+    case "frenzy":{
+      if(!cat.ft||cat.t>cat.ft){cat.ft=cat.t+rnd(.4,1);cat.nx=rnd(12,W-12);}
+      const dx=cat.nx-cat.x;cat.dir=dx>0?1:-1;cat.x+=cat.dir*30*dt;
+      if(Math.random()<dt*3){cat.vz=3.5;cat.z=Math.max(cat.z,0.1);}
+      if(Math.random()<dt*8)sparkAt(cat.x+rnd(-6,6),GROUND-14-rnd(0,10));
+      if(cat.t>cat.dur){cat.ft=0;start("sit",3);say("世界在转…",2,true);}
+      break;}
+    case "beg":{
+      cat.x+=(W/2-cat.x)*dt*0.8;
+      if(cat.t>3&&cat.lastMeow===undefined||cat.t-cat.lastMeow>3.5){cat.lastMeow=cat.t;say(pick(["喵！","🐟…","饿了嘛"]),1.6);meowSnd();}
+      if(cat.t>cat.dur){cat.lastMeow=undefined;n.mood=clamp(n.mood-3,0,100);const tx=clamp(cat.x+rnd(20,40)*(Math.random()<.5?-1:1),12,W-12);start("walk",0,tx,null);}
+      break;}
+    case "paw":{
+      if(Math.random()<dt*.5)say(pick(["外面的世界…","玻璃是硬的","喵？"]),1.8,true);
+      if(cat.t>cat.dur)decide();
+      break;}
+    case "watch":{
+      if(cat.t>cat.dur)decide();
+      break;}
+    default:{
+      if(cat.dur&&cat.t>cat.dur)decide();
+    }
+  }
+  cat.x=clamp(cat.x,10,W-10);
+
+  // 好奇：手指在附近晃
+  if(pointer.t>performance.now()/1000-0.4&&cat.state==="idle"){
+    if(Math.abs(pointer.x-cat.x)<20)start("watch",2.5);
+  }
+
+  // 金币：陪伴
+  coinT+=dt;if(coinT>30){coinT=0;S.coins++;coinAt(cat.x,GROUND-30);sndCoin();updHud();}
+  // 随机喵 & 内心戏
+  cat.meowT-=dt;
+  if(cat.meowT<0){cat.meowT=rnd(30,80);
+    if(!["sleep","eat"].includes(cat.state)){say(pick(["喵~","喵喵。","咪——"]),1.6);meowSnd();}}
+  musingT-=dt;if(musingT<0){musingT=rnd(22,45);musing();}
+  saveT+=dt;if(saveT>5){saveT=0;save();}
+}
+
+/* ---------- HUD ---------- */
+function updHud(){
+  $("coins").textContent=S.coins;$("coins2").textContent=S.coins;
+  $("fishN").textContent=S.fish;
+  $("bh").style.width=clamp(cat.need.hunger,2,100)+"%";
+  $("be").style.width=clamp(cat.need.energy,2,100)+"%";
+  $("bm").style.width=clamp(cat.need.mood,2,100)+"%";
+  const m={sleep:"😴",eat:"😋",chase:"😸",frenzy:"🤪",groom:"😺",beg:"🥺",paw:"🤔"}[cat.state];
+  $("cface").textContent=m||(cat.need.mood>70?"😸":cat.need.mood>40?"😊":"😿");
+}
+
+/* ---------- 商店 ---------- */
+function openShop(){$("shop").classList.remove("hidden");updHud();}
+$("bShop").onclick=e=>{e.stopPropagation();initAC();openShop();};
+$("close").onclick=$("shop").onclick=e=>{if(e.target===$("shop")||e.target.id==="close")$("shop").classList.add("hidden");};
+document.querySelectorAll(".buy").forEach(btn=>btn.onclick=e=>{
+  e.stopPropagation();const k=btn.dataset.buy;
+  const price={fish:5,milk:12,nip:15,ball:25}[k];
+  if(S.coins<price){toast("金币不够啦，多撸撸猫~");return;}
+  if(k==="ball"&&S.ball){toast("已经有毛线球了");return;}
+  S.coins-=price;sndCoin();
+  if(k==="fish"){S.fish++;toast("🐟 已放进背包，点「喂食」开饭");}
+  if(k==="milk"){cat.need.energy=clamp(cat.need.energy+35,0,100);cat.need.mood=clamp(cat.need.mood+6,0,100);
+    if(cat.state!=="sleep")say("咕嘟咕嘟🥛",1.6);toast("喝掉了一杯温牛奶");}
+  if(k==="nip"){cat.catnipT=18;if(cat.state==="sleep")say("！！",1);start("frenzy",18);toast("猫薄荷撒了！跑起来了");}
+  if(k==="ball"){S.ball=true;toast("🎾 买好了，点「玩耍」一起玩");}
+  save();updHud();
+});
+$("bFeed").onclick=e=>{e.stopPropagation();feed();updHud();};
+$("bPlay").onclick=e=>{e.stopPropagation();initAC();if(!S.ball){toast("先去商店买毛线球吧");openShop();return;}playBall(false);};
+$("mute").onclick=e=>{e.stopPropagation();S.mute=!S.mute;$("mute").textContent=S.mute?"🔇":"🔊";save();};
+$("mute").textContent=S.mute?"🔇":"🔊";
+
+/* ---------- 输入 ---------- */
+function toBuf(e){return{x:e.clientX/SC,y:e.clientY/SC};}
+cv.addEventListener("pointerdown",e=>{
+  initAC();userLastAct=Date.now();
+  const p=toBuf(e);pointer.x=p.x;pointer.y=p.y;
+  if(Math.abs(p.x-cat.x)<13&&p.y>GROUND-30-cat.z&&p.y<GROUND+6){pet();return;}
+  // 窗 / 挂画 好奇
+  const wx=W*0.62,wy=H*0.12,px2=W*0.24,py=H*0.14;
+  if(p.x>wx-4&&p.x<wx+34&&p.y>wy-4&&p.y<wy+26&&cat.state!=="sleep"){
+    cat.interestBubble="外面有鸟吗…";start("walk",0,clamp(wx+14,10,W-10),"interest");return;}
+  if(p.x>px2-4&&p.x<px2+18&&p.y>py-4&&p.y<py+14&&cat.state!=="sleep"){
+    cat.interestBubble="这条鱼不能吃";start("walk",0,clamp(px2+6,10,W-10),"interest");return;}
+  if(p.y>GROUND-24)tapGround(p.x,p.y);
+  else if(cat.state!=="sleep"&&Math.random()<.6){cat.interestBubble="？";start("watch",2);}
+},{passive:true});
+window.addEventListener("pointermove",e=>{const p=toBuf(e);pointer.x=p.x;pointer.y=p.y;pointer.t=performance.now()/1000;},{passive:true});
+window.addEventListener("contextmenu",e=>e.preventDefault());
+
+/* ---------- 主循环 ---------- */
+let last=performance.now()/1000;
+function tick(){
+  const now=performance.now()/1000,dt=Math.min(.05,now-last);last=now;
+  update(dt,now);
+  drawWorld(now);drawBowl();drawBall();drawCat(now);drawParts();
+  // 夜色
+  const h=new Date().getHours();
+  const day=clamp((h-5)/3,0,1)*clamp((21-h)/3,0,1);
+  if(day<1){X.globalAlpha=(1-day)*.38;R(0,0,W,H,"#0a1030");X.globalAlpha=1;}
+  // 气泡跟随
+  if(bubbleUntil>now){bubble.style.left=(cat.x*SC)+"px";bubble.style.top=((GROUND-30-cat.z)*SC)+"px";}
+  else bubble.style.opacity=0;
+  updHud();
+  requestAnimationFrame(tick);
+}
+
+/* ---------- 启动 ---------- */
+resize();window.addEventListener("resize",resize);
+cat.x=W/2;
+$("cname").textContent=S.name;
+// 离线结算
+(function(){
+  const el=(Date.now()-S.last)/1000;
+  cat.need.hunger=clamp(cat.need.hunger+el*0.042,0,100);
+  if(S.slept)cat.need.energy=clamp(cat.need.energy+el*0.21,0,100);
+  else cat.need.energy=clamp(cat.need.energy-el*0.033,0,100);
+  bowl.fish=0;
+  if(el>120){setTimeout(()=>{say("喵~ 你回来啦！",2.5);
+    for(let i=0;i<4;i++)setTimeout(()=>heartAt(cat.x+rnd(-6,6),GROUND-24),i*180);
+    think("你不在的时候，我数了 "+irnd(12,99)+" 次窗帘的晃动");},900);}
+  else if(S.slept){start("sleep");}
+})();
+document.addEventListener("visibilitychange",()=>{if(document.hidden)save();});
+window.addEventListener("beforeunload",save);
+updHud();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
