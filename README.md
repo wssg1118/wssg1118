@@ -1,20 +1,18 @@
 <div align="center">
 
-# Hi, I'm GTM 🥝
+# Hi, I'm wssg1118 🥝
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=2D9C72&center=true&vCenter=true&width=620&lines=Future+is+now+%F0%9F%8D%AD%F0%9F%8D%AD%F0%9F%8D%AD;%E9%80%9A%E4%BF%A1%E8%AE%BE%E5%A4%87%E8%A1%8C%E4%B8%9A+%C2%B7+%E5%B7%A5%E7%A8%8B%E5%B8%88" alt="typing" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=2D9C72&center=true&vCenter=true&width=620&lines=%E6%AC%A2%E8%BF%8E%E6%9D%A5%E5%88%B0%E6%88%91%E7%9A%84+GitHub+%E4%B8%BB%E9%A1%B5;%E4%BF%9D%E6%8C%81%E5%A5%BD%E5%A5%87+%C2%B7+%E6%8C%81%E7%BB%AD%E6%9E%84%E5%BB%BA" alt="typing" />
 
-<a href="https://www.fomal.cc"><img src="https://img.shields.io/badge/%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2-fomal.cc-2d9c72?style=for-the-badge&logo=hexo&logoColor=white" alt="blog" /></a>
-<a href="https://space.bilibili.com/220757832"><img src="https://img.shields.io/badge/Bilibili-220757832-FB7299?style=for-the-badge&logo=bilibili&logoColor=white" alt="bilibili" /></a>
-<a href="https://leetcode.cn/u/fomalhaut1998/"><img src="https://img.shields.io/badge/LeetCode-fomalhaut1998-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" alt="leetcode" /></a>
-<a href="https://github.com/fomalhaut1998/hexo-theme-fomalhaut"><img src="https://img.shields.io/badge/Hexo%20Theme-Fomalhaut-6513df?style=for-the-badge&logo=hexo&logoColor=white" alt="theme" /></a>
+<a href="https://github.com/wssg1118"><img src="https://img.shields.io/badge/GitHub-wssg1118-181717?style=for-the-badge&logo=github&logoColor=white" alt="github" /></a>
+<a href="https://github.com/wssg1118/nearby-go"><img src="https://img.shields.io/badge/Agent-nearby--go-3572A5?style=for-the-badge&logo=python&logoColor=white" alt="nearby-go" /></a>
+<a href="https://github.com/wssg1118/hexo-theme-gtm"><img src="https://img.shields.io/badge/Hexo%20Theme-GTM-0e83cd?style=for-the-badge&logo=hexo&logoColor=white" alt="theme" /></a>
 
 <br />
 
-<img src="https://img.shields.io/badge/%E5%8D%9A%E5%AE%A2%E8%AE%BF%E9%97%AE-100%E4%B8%87%2B-2d9c72?style=flat-square&logo=googleanalytics&logoColor=white" />
-<img src="https://img.shields.io/badge/B%E7%AB%99%E6%92%AD%E6%94%BE-20%E4%B8%87%2B-FB7299?style=flat-square&logo=bilibili&logoColor=white" />
-<img src="https://img.shields.io/badge/B%E7%AB%99%E7%B2%89%E4%B8%9D-2300%2B-00A1D6?style=flat-square&logo=bilibili&logoColor=white" />
-<img src="https://img.shields.io/badge/%E4%B8%BB%E9%A2%98%20Star-1000%2B-6513df?style=flat-square&logo=github&logoColor=white" />
+<img src="https://img.shields.io/github/followers/wssg1118?style=flat-square&logo=github&logoColor=white&label=Followers" />
+<img src="https://img.shields.io/github/stars/wssg1118?style=flat-square&logo=github&logoColor=white&label=Stars&color=2d9c72" />
+<img src="https://img.shields.io/badge/%E5%85%B3%E6%B3%A8-AI%20%E5%BA%94%E7%94%A8-39d353?style=flat-square&logo=openai&logoColor=white" />
 
 </div>
 
@@ -24,28 +22,24 @@
 
 <div><img align="right" alt="pusheen" src="assets/pusheencode.webp" width="300" /></div>
 
-- 大家好，我是 🥝，来自青海
-- 目前就读**青蛙大学**，是一** 
-- 刚来github，必须练
-- 欢迎来我的 GitHub 逛逛，也欢迎来博客 / B站坐坐 🍧
+- 大家好，我是 wssg1118
+- 一名对 **AI 应用** 和 **Web 开发** 感兴趣的开发者（占位介绍，可自行修改）
+- 喜欢折腾新技术，把想法做成能跑起来的小工具
+- 欢迎来我的 GitHub 逛逛 🍧
 
 <br clear="right" />
 
 ## 🔭 我在忙什么
 
-- 🎨 维护 Hexo 主题 [**hexo-theme-fomalhaut**](https://github.com/fomalhaut1998/hexo-theme-fomalhaut)：1000+ Star、150+ Fork，被不少朋友用来搭自己的小站
-- 🌐 打理个人小站 [**fomal.cc**](https://www.fomal.cc)：访问量 100 万+，图床、访问统计、友链自动化都是自己写的
-- 🤖 折腾 AI：把大模型接进博客与日常工作流，研究怎么让它真正替我省时间，而不是多一个玩具
-- 🧩 给 [**DeepSeek Harness**](https://github.com/deepseek-ai/deepseek-harness) 写插件：搜图、会话查找、AI 研究三件套，能用脚本解决的，绝不重复劳动
+- 🤖 开发 [**nearby-go**](https://github.com/wssg1118/nearby-go)：基于 Dify Cloud + DeepSeek + 高德地图的位置感知推荐 Agent，帮你找到身边的美食与好去处
+- 🎨 维护 [**hexo-theme-gtm**](https://github.com/wssg1118/hexo-theme-gtm)：基于 Butterfly 二次开发的 Hexo 博客主题 / 站点模板，视觉与交互组件丰富，自定义控件充足
+- 🏠 打理你现在看到的这个主页：数据看板、贡献热力图、3D 贡献图每天自动更新
 
 ## 🛠️ 技术栈
 
-**AI / 数据**
+**AI / 脚本**
 
 ![Python](https://img.shields.io/badge/-Python-%233776AB?style=flat&logo=Python&logoColor=ffffff)
-![PyTorch](https://img.shields.io/badge/-PyTorch-%23EE4C2C?style=flat&logo=PyTorch&logoColor=ffffff)
-![Hugging Face](https://img.shields.io/badge/-Hugging%20Face-%23FFD21E?style=flat&logo=HuggingFace&logoColor=000000)
-![LangChain](https://img.shields.io/badge/-LangChain-%231C3C3C?style=flat&logo=LangChain&logoColor=ffffff)
 ![Jupyter](https://img.shields.io/badge/-Jupyter-%23F37626?style=flat&logo=Jupyter&logoColor=ffffff)
 
 **前端 / Web**
@@ -54,13 +48,10 @@
 ![HTML5](https://img.shields.io/badge/-HTML5-%23E34C26?style=flat&logo=html5&logoColor=ffffff)
 ![CSS3](https://img.shields.io/badge/-CSS3-%23197CBE?style=flat&logo=css3)
 ![Node.js](https://img.shields.io/badge/-Node.js-%23579050?style=flat&logo=node.js&logoColor=ffffff)
-![Pug](https://img.shields.io/badge/-Pug-%23a86454?style=flat&logo=PUG&logoColor=ffffff)
 ![Hexo](https://img.shields.io/badge/-Hexo-%230e83cd?style=flat&logo=Hexo&logoColor=ffffff)
 
 **工程 / 工具**
 
-![C++](https://img.shields.io/badge/-C%2B%2B-%2300599C?style=flat&logo=C%2B%2B&logoColor=ffffff)
-![Java](https://img.shields.io/badge/-Java-%23972fcd?style=flat&logo=OPENJDK)
 ![Linux](https://img.shields.io/badge/-Linux-%23fcc624?style=flat&logo=Linux&logoColor=242424)
 ![Shell](https://img.shields.io/badge/-Shell-%2389E051?style=flat&logo=powershell&logoColor=ffffff)
 ![Git](https://img.shields.io/badge/-Git-%23ED5A47?style=flat&logo=git&logoColor=%23ffffff)
@@ -73,60 +64,36 @@
 <tr>
 <td width="50%" valign="top">
 
-### 🎨 hexo-theme-fomalhaut
+### 🤖 nearby-go
 
-基于 Butterfly 深度定制的 Hexo 主题，1000+ Star、150+ Fork。
+位置感知的美食 / 休闲推荐 Agent：Dify Cloud 编排，DeepSeek 驱动，接入高德地图，按你所在位置推荐身边的好去处。
 
-[源码](https://github.com/fomalhaut1998/hexo-theme-fomalhaut) · [在线效果](https://www.fomal.cc)
-
-</td>
-<td width="50%" valign="top">
-
-### 📈 us-market-dashboard
-
-Next.js 美股估值与情绪看板：指数、波动率结构、恐惧贪婪、估值分位放一屏。
-
-[源码](https://github.com/fomalhaut1998/us-market-dashboard) · [在线看板](https://us-market.fomal.cc)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🖼️ dsh-image-hunt
-
-给 DSH 加的一双眼睛：14 个图源搜图 → 下载进工作区 → 对话里直接出图。
-
-[源码](https://github.com/fomalhaut1998/dsh-image-hunt) · [npm](https://www.npmjs.com/package/dsh-image-hunt)
+[源码](https://github.com/wssg1118/nearby-go)
 
 </td>
 <td width="50%" valign="top">
 
-### 🔍 dsh-session-find
+### 🎨 hexo-theme-gtm
 
-给 DSH 补上会话内 Ctrl+F：按来源归因、按轮次分组，纯本地搜索不联网。
+基于 Butterfly 二次开发的 Hexo 博客主题 / 站点模板，具备丰富的视觉设计元素、交互式组件与充足的自定义样式控件。
 
-[源码](https://github.com/fomalhaut1998/dsh-session-find) · [npm](https://www.npmjs.com/package/dsh-session-find)
+[源码](https://github.com/wssg1118/hexo-theme-gtm)
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### 📡 dsh-ai-research
+### 🏠 wssg1118
 
-AI 研究三件套：模型发布雷达、模型横评口碑、AI 新闻日报，零依赖 Node。
-
-[源码](https://github.com/fomalhaut1998/dsh-ai-research) · [npm](https://www.npmjs.com/package/dsh-ai-research)
-
-</td>
-<td width="50%" valign="top">
-
-### 🏠 fomalhaut1998
-
-你现在看到的这个主页：看板、热力图、3D 贡献图每天自动生成，fork 即可套用。
+你现在看到的这个主页：数据看板、贡献热力图、活动曲线、3D 贡献图每天自动生成，fork 即可套用。
 
 [源码](https://github.com/wssg1118/wssg1118)
+
+</td>
+<td width="50%" valign="top">
+
+<!-- 预留：以后有新项目可以放这里 -->
 
 </td>
 </tr>
@@ -158,19 +125,9 @@ AI 研究三件套：模型发布雷达、模型横评口碑、AI 新闻日报�
 
 </div>
 
-## 🍭 投喂作者
-
-<div align="center">
-
-<img src="https://img.shields.io/badge/%E6%8A%95%E5%96%82%E4%BD%9C%E8%80%85-%E6%9A%82%E6%97%B6%E5%85%B3%E9%97%AD-b0b0b0?style=for-the-badge&logo=buymeacoffee&logoColor=white" alt="投喂暂时关闭" />
-
-**感谢每一份喜欢 🌱 打赏入口暂时关闭，最好的支持是点个 Star、来博客留个言。**
-
-</div>
-
 <div align="center">
 <br />
-<img src="https://count.getloli.com/get/@:fomalhaut1998?theme=moebooru" alt="visitors" />
+<img src="https://count.getloli.com/get/@:wssg1118?theme=moebooru" alt="visitors" />
 <br /><br />
-<sub>「 Future is now 🍭🍭🍭 」— 最后更新于 2026-12-07</sub>
+<sub>「 Stay curious, keep building 」— 最后更新于 2026-12-08</sub>
 </div>
