@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T05:05:13.853Z",
-  "source": "jogruber",
+  "generatedAt": "2026-12-24T07:28:50.456Z",
+  "source": "graphql",
   "total": 9,
   "activeDays": 4,
   "currentStreak": 0,
@@ -11,22 +11,6 @@
   },
   "max": 4,
   "days": [
-    {
-      "date": "2025-12-21",
-      "count": 0
-    },
-    {
-      "date": "2025-12-22",
-      "count": 0
-    },
-    {
-      "date": "2025-12-23",
-      "count": 0
-    },
-    {
-      "date": "2025-12-24",
-      "count": 0
-    },
     {
       "date": "2025-12-25",
       "count": 0
