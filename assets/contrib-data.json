@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T07:59:11.246Z",
-  "source": "graphql",
+  "generatedAt": "2027-01-01T05:39:07.932Z",
+  "source": "jogruber",
   "total": 9,
   "activeDays": 4,
   "currentStreak": 0,
@@ -11,6 +11,22 @@
   },
   "max": 4,
   "days": [
+    {
+      "date": "2025-12-28",
+      "count": 0
+    },
+    {
+      "date": "2025-12-29",
+      "count": 0
+    },
+    {
+      "date": "2025-12-30",
+      "count": 0
+    },
+    {
+      "date": "2025-12-31",
+      "count": 0
+    },
     {
       "date": "2026-01-01",
       "count": 0
@@ -1469,6 +1485,10 @@
     },
     {
       "date": "2026-12-31",
+      "count": 0
+    },
+    {
+      "date": "2027-01-01",
       "count": 0
     }
   ]
